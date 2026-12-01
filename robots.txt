@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Disallow: /vip-soje-7492.html
