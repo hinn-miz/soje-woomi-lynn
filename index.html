@@ -101,26 +101,25 @@
       }
     }
   </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1104220415998986');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1104220415998986&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body class="antialiased selection:bg-gold-500/20 selection:text-navy-900">
-
-  <!-- Hidden Netlify Form Definitions (Ensures Netlify Build Detects Both Forms) -->
-  <form name="soje-quick-vip" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="text" name="name" />
-    <input type="tel" name="phone" />
-    <input type="text" name="interestType" />
-    <input type="text" name="source" />
-  </form>
-  <form name="soje-reservation" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="text" name="name" />
-    <input type="tel" name="phone" />
-    <input type="text" name="consultMode" />
-    <input type="text" name="interestType" />
-    <input type="text" name="visitDate" />
-    <input type="text" name="callTime" />
-    <textarea name="message"></textarea>
-    <input type="text" name="source" />
-  </form>
 
   <!-- Sticky Header -->
   <header id="siteHeader" class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10 transition-all">
@@ -273,7 +272,7 @@
               실시간 분양가·로열층 상담도 우선 안내해 드립니다.
             </p>
 
-            <form id="quickVipForm" name="soje-quick-vip" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mt-4 space-y-3.5">
+            <form id="quickVipForm" name="soje-quick-vip" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" class="mt-4 space-y-3.5">
               <input type="hidden" name="form-name" value="soje-quick-vip" />
               <input type="hidden" name="bot-field" />
               <input type="hidden" name="source" value="hero-quick-card" />
@@ -679,7 +678,7 @@
       </div>
 
       <div class="bg-white text-slate-900 rounded-3xl shadow-2xl p-6 sm:p-10 border border-gold-400/30 reveal">
-        <form id="mainReservationForm" name="soje-reservation" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-6">
+        <form id="mainReservationForm" name="soje-reservation" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" class="space-y-6">
           <input type="hidden" name="form-name" value="soje-reservation" />
           <input type="hidden" name="bot-field" />
           <input type="hidden" name="source" value="main-reservation-form" />
@@ -1258,6 +1257,7 @@
     async function handleLeadFormSubmit(e, formEl, getSummary) {
       e.preventDefault();
       const formData = new FormData(formEl);
+      if (formEl.getAttribute("name")) formData.set("form-name", formEl.getAttribute("name"));
       const name = (formData.get('name') || '').toString().trim();
       const phone = (formData.get('phone') || '').toString().trim();
       if (!name || phone.replace(/\D/g, '').length < 10) {
@@ -1293,6 +1293,15 @@
         } catch (err) {
           // Graceful fallback
         }
+      }
+
+      if (typeof window.fbq === 'function') {
+        try {
+          window.fbq('track', 'Lead', {
+            content_name: (formData.get('interestType') || '상담 후 결정').toString(),
+            content_category: (formData.get('consultMode') || 'VIP 방문예약').toString()
+          });
+        } catch {}
       }
 
       openSuccessModal(name, phone, getSummary(formData));
@@ -1439,6 +1448,15 @@
       });
       document.getElementById('floatingGiftBtn').addEventListener('click', () => {
         vipModal.classList.remove('hidden');
+      });
+
+      // Track phone call button clicks as Meta Pixel Contact event
+      document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+        link.addEventListener('click', () => {
+          if (typeof window.fbq === 'function') {
+            try { window.fbq('track', 'Contact', { content_name: '1666-6093 전화상담' }); } catch {}
+          }
+        });
       });
 
       // Close success modal
