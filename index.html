@@ -1488,5 +1488,206 @@
       }
     });
   </script>
+
+  <!-- Powerlink Click-Fraud Alert Hidden Netlify Form -->
+  <form name="click-fraud-alert" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="click-fraud-alert" />
+    <input type="text" name="bot-field" />
+    <input type="text" name="siteName" />
+    <input type="text" name="ip" />
+    <input type="text" name="repeatCount" />
+    <input type="text" name="keyword" />
+    <input type="text" name="query" />
+    <input type="text" name="rank" />
+    <input type="text" name="media" />
+    <input type="text" name="timestampKst" />
+    <input type="text" name="userAgent" />
+    <input type="text" name="pageUrl" />
+    <input type="text" name="reason" />
+  </form>
+
+  <!-- Powerlink Repeat-Click Deterrent Banner (3+ clicks only) -->
+  <div id="clickGuardBanner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-xl bg-slate-900/95 text-white border border-amber-400/50 rounded-xl shadow-2xl px-4 py-3 backdrop-blur-md">
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold">!</span>
+      <div class="flex-1 text-xs sm:text-sm leading-relaxed">
+        <p class="font-semibold text-amber-300">부정클릭 모니터링 안내</p>
+        <p id="clickGuardMsg" class="text-slate-200 mt-0.5">동일 IP에서 반복적인 광고 클릭이 감지되어 접속 기록이 자동 저장되었습니다. 정상 방문 고객님은 무시하셔도 됩니다.</p>
+      </div>
+      <button type="button" id="closeClickGuardBanner" aria-label="안내 닫기" class="text-slate-400 hover:text-white text-sm px-1.5 py-0.5">✕</button>
+    </div>
+  </div>
+
+  <script>
+    /* Naver Powerlink Self-Hosted Click-Fraud Guard */
+    (function () {
+      const SITE_NAME = '여수 소제 중흥S-클래스 우미린';
+      const STORAGE_HITS_KEY = 'soje_cg_pl_hits_v1';
+      const STORAGE_CONV_KEY = 'soje_cg_converted_v1';
+      const STORAGE_ALERT_KEY = 'soje_cg_last_alert_v1';
+      const SESSION_DEDUP_KEY = 'soje_cg_last_url_ts';
+      const WINDOW_MS = 24 * 60 * 60 * 1000;
+
+      // Mark user as legitimate lead when any reservation/VIP form is submitted
+      function markConverted() {
+        try { localStorage.setItem(STORAGE_CONV_KEY, '1'); } catch {}
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        ['quickVipForm', 'mainReservationForm'].forEach((id) => {
+          const f = document.getElementById(id);
+          if (f) f.addEventListener('submit', markConverted);
+        });
+        const closeBtn = document.getElementById('closeClickGuardBanner');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => {
+            const b = document.getElementById('clickGuardBanner');
+            if (b) b.classList.add('hidden');
+          });
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const isTest = params.get('click_guard_test') === '1';
+      const nMedia = params.get('n_media') || '';
+      const nQuery = params.get('n_query') || '';
+      const nKeyword = params.get('n_keyword') || '';
+      const nRank = params.get('n_rank') || '';
+      const nAd = params.get('n_ad') || '';
+      const nAdGroup = params.get('n_ad_group') || '';
+      const nCampaignType = params.get('n_campaign_type') || '';
+      const naPm = params.get('NaPm') || '';
+
+      const isPowerlink = Boolean(
+        isTest || nMedia || nQuery || nKeyword || nRank || nAd || nAdGroup || nCampaignType || naPm
+      );
+      if (!isPowerlink) return;
+
+      let hasConverted = false;
+      try { hasConverted = localStorage.getItem(STORAGE_CONV_KEY) === '1'; } catch {}
+      if (hasConverted && !isTest) return;
+
+      const now = Date.now();
+
+      // Ignore accidental F5 page reloads within 60 seconds on the exact same URL
+      if (!isTest) {
+        try {
+          const last = JSON.parse(sessionStorage.getItem(SESSION_DEDUP_KEY) || 'null');
+          if (last && last.url === window.location.href && (now - last.ts) < 60 * 1000) {
+            return;
+          }
+          sessionStorage.setItem(SESSION_DEDUP_KEY, JSON.stringify({ url: window.location.href, ts: now }));
+        } catch {}
+      }
+
+      // Record Powerlink click in 24h rolling window
+      let hits = [];
+      try {
+        hits = JSON.parse(localStorage.getItem(STORAGE_HITS_KEY) || '[]');
+        if (!Array.isArray(hits)) hits = [];
+      } catch { hits = []; }
+      hits = hits.filter((ts) => typeof ts === 'number' && (now - ts) < WINDOW_MS);
+      if (!isTest) {
+        hits.push(now);
+        try { localStorage.setItem(STORAGE_HITS_KEY, JSON.stringify(hits)); } catch {}
+      }
+      const clientCount = isTest ? 3 : hits.length;
+
+      async function reportToNetlifyForm(payload) {
+        try {
+          const lastAlert = JSON.parse(localStorage.getItem(STORAGE_ALERT_KEY) || 'null');
+          if (!isTest && lastAlert && lastAlert.count === payload.repeatCount && (now - lastAlert.ts) < 10 * 60 * 1000) {
+            return;
+          }
+          const formBody = new URLSearchParams({
+            'form-name': 'click-fraud-alert',
+            siteName: payload.siteName,
+            ip: payload.ip,
+            repeatCount: String(payload.repeatCount),
+            keyword: payload.keyword || '(미전달)',
+            query: payload.query || '(미전달)',
+            rank: payload.rank || '-',
+            media: payload.media || '-',
+            timestampKst: payload.timestampKst,
+            userAgent: navigator.userAgent || '',
+            pageUrl: window.location.href,
+            reason: isTest ? '테스트 모드 점검' : '24시간 내 파워링크 반복 클릭 감지',
+          });
+          await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: formBody.toString(),
+          });
+          if (!isTest) {
+            localStorage.setItem(STORAGE_ALERT_KEY, JSON.stringify({ count: payload.repeatCount, ts: now }));
+          }
+        } catch {}
+      }
+
+      function showDeterrentBanner(ip, count) {
+        const show = () => {
+          const banner = document.getElementById('clickGuardBanner');
+          const msg = document.getElementById('clickGuardMsg');
+          if (!banner || !msg) return;
+          const ipText = ip && ip !== 'unknown' ? ` (${ip})` : '';
+          msg.textContent = `동일 IP${ipText}에서 반복적인 광고 클릭(${count}회)이 감지되어 접속 기록이 자동 저장되었습니다. 정상 방문 고객님은 무시하셔도 됩니다.`;
+          banner.classList.remove('hidden');
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', show);
+        } else {
+          show();
+        }
+      }
+
+      // Call Netlify serverless function to resolve real IP & server-side repeat count
+      fetch('/.netlify/functions/click-guard', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          siteName: SITE_NAME,
+          isPowerlink: true,
+          isTest,
+          hasConverted,
+          clientCount,
+          query: nQuery,
+          keyword: nKeyword,
+          rank: nRank,
+          media: nMedia,
+          adGroup: nAdGroup,
+          adId: nAd,
+          campaignType: nCampaignType,
+          pageUrl: window.location.href,
+        }),
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const ip = (data && data.ip) || 'unknown';
+          const effectiveCount = (data && data.effectiveCount) || clientCount;
+          const timestampKst = (data && data.timestampKst) || new Date().toLocaleString('ko-KR');
+          if (effectiveCount >= 2 || isTest) {
+            reportToNetlifyForm({
+              siteName: SITE_NAME,
+              ip,
+              repeatCount: effectiveCount,
+              keyword: nKeyword,
+              query: nQuery,
+              rank: nRank,
+              media: nMedia,
+              timestampKst,
+            });
+          }
+          if (effectiveCount >= 3 || isTest) {
+            showDeterrentBanner(ip, effectiveCount);
+          }
+        })
+        .catch(() => {
+          // Fallback if running in local preview without Netlify Functions
+          if (clientCount >= 3 || isTest) {
+            showDeterrentBanner('미확인', clientCount);
+          }
+        });
+    })();
+  </script>
+
 </body>
 </html>
