@@ -202,6 +202,8 @@
       <img
         src="./assets/images/hero.jpg"
         alt="여수 소제 중흥S-클래스 우미린 오션뷰 대단지 야경 이미지"
+        fetchpriority="high"
+        decoding="async"
         class="w-full h-full object-cover object-center scale-105 opacity-75"
       />
       <div class="absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-950/70 to-navy-950/55"></div>
@@ -532,6 +534,8 @@
             <img
               src="./assets/images/interior.jpg"
               alt="여수 소제 중흥S-클래스 우미린 프리미엄 인테리어 무드"
+              loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover"
             />
             <div class="absolute top-4 left-4 bg-navy-900/90 text-gold-300 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide backdrop-blur-sm">
@@ -598,6 +602,8 @@
             <img
               src="./assets/images/location.jpg"
               alt="여수 소호동동다리와 가막만 오션뷰 생활권 이미지"
+              loading="lazy"
+              decoding="async"
               class="w-full h-auto object-cover"
             />
             <div class="absolute bottom-4 left-4 right-4 bg-navy-950/85 backdrop-blur-md text-white p-4 rounded-xl border border-white/10">
@@ -1266,9 +1272,18 @@
       window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function openSuccessModal(name, phone, detail) {
       document.getElementById('successSummary').innerHTML =
-        `<strong>${name}</strong>님 (${phone})<br />요청 항목: <strong>${detail}</strong>`;
+        `<strong>${escapeHtml(name)}</strong>님 (${escapeHtml(phone)})<br />요청 항목: <strong>${escapeHtml(detail)}</strong>`;
       document.getElementById('successModal').classList.remove('hidden');
     }
 
@@ -1293,7 +1308,12 @@
           visitDate: (formData.get('visitDate') || '').toString(),
           callTime: (formData.get('callTime') || '언제든 가능').toString(),
           message: (formData.get('message') || '').toString(),
-          source: (formData.get('source') || 'web').toString()
+          source: (formData.get('source') || 'web').toString(),
+          trafficChannel: (formData.get('trafficChannel') || '').toString(),
+          adKeyword: (formData.get('adKeyword') || '').toString(),
+          searchQuery: (formData.get('searchQuery') || '').toString(),
+          adDetail: (formData.get('adDetail') || '').toString(),
+          landingReferrer: (formData.get('landingReferrer') || '').toString()
         };
         try {
           await Promise.allSettled([
@@ -1493,16 +1513,38 @@
       }, { threshold: 0.1 });
       document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-      // Show VIP Gift Modal subtly after 1.6s if not hidden today
+      // Show VIP Gift Modal after 8s or 30% scroll (skip if user is already interacting with a form)
       let shouldShowPopup = true;
+      let popupShown = false;
+      let userInteractedWithForm = false;
       try {
         const hideUntil = Number(localStorage.getItem('soje_vip_modal_hide_until') || '0');
         if (Date.now() < hideUntil) shouldShowPopup = false;
       } catch {}
+
+      document.querySelectorAll('#quickVipForm input, #mainReservationForm input').forEach(el => {
+        el.addEventListener('focus', () => { userInteractedWithForm = true; }, { once: true });
+      });
+
+      function triggerVipPopupOnce() {
+        if (!shouldShowPopup || popupShown || userInteractedWithForm) return;
+        const successVisible = !document.getElementById('successModal').classList.contains('hidden');
+        if (successVisible) return;
+        popupShown = true;
+        vipModal.classList.remove('hidden');
+        window.removeEventListener('scroll', onScrollForPopup);
+      }
+
+      function onScrollForPopup() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (docHeight > 0 && (window.scrollY / docHeight) >= 0.3) {
+          triggerVipPopupOnce();
+        }
+      }
+
       if (shouldShowPopup) {
-        setTimeout(() => {
-          vipModal.classList.remove('hidden');
-        }, 1600);
+        window.addEventListener('scroll', onScrollForPopup, { passive: true });
+        setTimeout(triggerVipPopupOnce, 8000);
       }
     });
   </script>
