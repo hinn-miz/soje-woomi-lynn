@@ -80,6 +80,10 @@ exports.handler = async (event) => {
     const visitDate = String(data.visitDate || '미정').trim() || '미정';
     const callTime = String(data.callTime || '언제든 가능').trim();
     const message = String(data.message || '없음').trim() || '없음';
+    const trafficChannel = String(data.trafficChannel || '').trim();
+    const adKeyword = String(data.adKeyword || '').trim();
+    const searchQuery = String(data.searchQuery || '').trim();
+    const adDetail = String(data.adDetail || '').trim();
 
     if (!name || phone.length < 10) {
       return { statusCode: 400, body: JSON.stringify({ error: 'Invalid name or phone' }) };
@@ -89,6 +93,13 @@ exports.handler = async (event) => {
     const typeLine = TYPE_SUMMARIES[interestType] || `${interestType} · 상세 층별 분양가표 담당자 안내`;
 
     // 1. 담당자(대표님)에게 즉시 DB 문자 발송
+    const attrLines = [];
+    if (trafficChannel) attrLines.push(`유입: ${trafficChannel}`);
+    if ((adKeyword && adKeyword !== '-') || (searchQuery && searchQuery !== '-')) {
+      attrLines.push(`키워드/검색어: ${adKeyword || '-'} / ${searchQuery || '-'}`);
+    }
+    if (adDetail && adDetail !== '-') attrLines.push(`광고상세: ${adDetail}`);
+
     const adminMsg = [
       '[여수소제 신규DB]',
       `성함: ${name}`,
@@ -97,7 +108,8 @@ exports.handler = async (event) => {
       `관심타입: ${interestType}`,
       `통화시간: ${callTime}`,
       `방문희망: ${visitDate}`,
-      `문의: ${message}`
+      `문의: ${message}`,
+      ...attrLines
     ].join('\n');
 
     // 2. 고객에게 자동 회신 문자 (요약 정보 + 010 일반 휴대폰 통화 유도)
