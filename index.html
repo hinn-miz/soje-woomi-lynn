@@ -285,8 +285,8 @@
                 <input type="hidden" name="form-name" value="soje-quick-vip" />
                 <input type="hidden" name="bot-field" />
                 <input type="hidden" name="source" value="hero-quick-card" />
-                <input type="hidden" id="quickConsultModeInput" name="consultMode" value="분양혜택·호실 상담 / 전화 상담" />
-                <input type="hidden" id="quickContactChannelInput" name="contactChannel" value="전화 상담" />
+                <input type="hidden" id="quickConsultModeInput" name="consultMode" value="분양혜택·호실 안내 / 전화 안내" />
+                <input type="hidden" id="quickContactChannelInput" name="contactChannel" value="전화 안내" />
                 <textarea id="quickReplyTemplate" name="replyTemplate" hidden></textarea>
 
                 <!-- 1단: 신청 유형 -->
@@ -294,9 +294,9 @@
                   <div>
                     <span class="block text-xs font-bold text-slate-700 mb-1.5">신청 유형</span>
                     <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-300">
-                      <button type="button" data-quick-mode="분양혜택·호실 상담"
+                      <button type="button" data-quick-mode="분양혜택·호실 안내"
                         class="quick-mode-btn py-2.5 px-3 rounded-lg text-sm font-bold transition-all bg-navy-900 text-white shadow-sm">
-                        분양혜택·호실 상담
+                        분양혜택·호실 안내
                       </button>
                       <button type="button" data-quick-mode="모델하우스 방문예약"
                         class="quick-mode-btn py-2.5 px-3 rounded-lg text-sm font-bold transition-all text-slate-800 hover:text-navy-950">
@@ -309,20 +309,20 @@
                   <div>
                     <span class="block text-xs font-bold text-slate-700 mb-1.5">선호 연락 방식</span>
                     <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-300">
-                      <button type="button" data-quick-channel="전화 상담"
+                      <button type="button" data-quick-channel="전화 안내"
                         class="quick-channel-btn py-2.5 px-3 rounded-lg text-sm font-bold transition-all bg-navy-900 text-white shadow-sm inline-flex items-center justify-center gap-1.5">
                         <i data-lucide="phone-call" class="w-4 h-4 text-gold-300"></i>
-                        <span>전화 상담</span>
+                        <span>전화 안내</span>
                       </button>
-                      <button type="button" data-quick-channel="카카오톡 상담"
+                      <button type="button" data-quick-channel="카카오톡 안내"
                         class="quick-channel-btn py-2.5 px-3 rounded-lg text-sm font-bold transition-all text-slate-800 hover:text-navy-950 inline-flex items-center justify-center gap-1.5">
                         <i data-lucide="message-circle" class="w-4 h-4 text-amber-500"></i>
-                        <span>카카오톡 상담</span>
+                        <span>카카오톡 안내</span>
                       </button>
                     </div>
                   </div>
 
-                  <!-- 전화 상담 선택 시 연락 가능 시간대 -->
+                  <!-- 전화 안내 선택 시 연락 가능 시간대 -->
                   <div id="quickCallTimeWrap">
                     <label for="quickCallTime" class="block text-xs font-bold text-slate-700 mb-1.5">연락 가능한 시간대</label>
                     <select id="quickCallTime" name="callTime"
@@ -374,7 +374,7 @@
                 </label>
 
                 <button type="submit" class="w-full gold-btn text-navy-950 font-extrabold text-base py-4 rounded-xl shadow-md flex items-center justify-center gap-2">
-                  <span id="quickSubmitBtnText">1:1 전담 상담 신청하기</span>
+                  <span id="quickSubmitBtnText">분양혜택·호실 안내받기</span>
                   <i data-lucide="arrow-right" class="w-5 h-5"></i>
                 </button>
               </form>
@@ -652,7 +652,7 @@
 
             <button id="requestTypePriceBtn" type="button" class="w-full gold-btn text-navy-950 font-bold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2">
               <i data-lucide="send" class="w-4 h-4"></i>
-              <span id="requestTypeBtnText">84A 분양가·선착순 호실 상담 신청</span>
+              <span id="requestTypeBtnText">84A 분양가·호실 안내받기</span>
             </button>
           </div>
         </div>
@@ -787,8 +787,8 @@
           <input type="hidden" name="form-name" value="soje-reservation" />
           <input type="hidden" name="bot-field" />
           <input type="hidden" name="source" value="main-reservation-form" />
-          <input type="hidden" id="consultModeInput" name="consultMode" value="모델하우스 사전 방문예약 / 전화 상담" />
-          <input type="hidden" id="contactChannelInput" name="contactChannel" value="전화 상담" />
+          <input type="hidden" id="consultModeInput" name="consultMode" value="모델하우스 사전 방문예약 / 전화 안내" />
+          <input type="hidden" id="contactChannelInput" name="contactChannel" value="전화 안내" />
           <textarea id="mainReplyTemplate" name="replyTemplate" hidden></textarea>
           <input type="hidden" id="interestTypeInput" name="interestType" value="84A" />
 
@@ -801,10 +801,10 @@
                 <i data-lucide="calendar-check" class="w-4 h-4 text-gold-300"></i>
                 <span>모델하우스 사전 방문예약</span>
               </button>
-              <button type="button" data-mode="분양혜택·선착순 호실 상담"
+              <button type="button" data-mode="분양혜택·선착순 호실 안내"
                 class="mode-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-navy-800 text-sm font-semibold transition-all">
                 <i data-lucide="headset" class="w-4 h-4 text-gold-600"></i>
-                <span>분양혜택·선착순 호실 상담</span>
+                <span>분양혜택·선착순 호실 안내</span>
               </button>
             </div>
           </div>
@@ -813,15 +813,15 @@
           <div>
             <label class="block text-sm font-bold text-navy-900 mb-2.5">선호 연락 방식</label>
             <div class="grid grid-cols-2 gap-3">
-              <button type="button" data-channel="전화 상담"
+              <button type="button" data-channel="전화 안내"
                 class="channel-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-navy-900 bg-navy-900 text-white text-sm font-semibold transition-all">
                 <i data-lucide="phone-call" class="w-4 h-4 text-gold-300"></i>
-                <span>전화 상담</span>
+                <span>전화 안내</span>
               </button>
-              <button type="button" data-channel="카카오톡 상담"
+              <button type="button" data-channel="카카오톡 안내"
                 class="channel-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-navy-800 text-sm font-semibold transition-all">
                 <i data-lucide="message-circle" class="w-4 h-4 text-amber-500"></i>
-                <span>카카오톡 상담</span>
+                <span>카카오톡 안내</span>
               </button>
             </div>
           </div>
@@ -856,7 +856,7 @@
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10" />
             </div>
             <div id="mainCallTimeWrap">
-              <label for="callTime" class="block text-sm font-bold text-navy-900 mb-1.5">연락 가능한 시간대 <span class="text-xs font-normal text-slate-400">(전화 상담 시)</span></label>
+              <label for="callTime" class="block text-sm font-bold text-navy-900 mb-1.5">연락 가능한 시간대 <span class="text-xs font-normal text-slate-400">(전화 안내 시)</span></label>
               <select id="callTime" name="callTime"
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10">
                 <option value="언제든 가능 (빠른 안내 희망)">언제든 가능 (빠른 안내 희망)</option>
@@ -1215,7 +1215,7 @@
             <h3 class="font-serif-kr text-lg sm:text-xl font-bold text-white mt-1">${data.title}</h3>
           </div>
           <a href="#reservation" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold-400 hover:bg-gold-300 text-navy-950 text-xs sm:text-sm font-bold transition-colors">
-            <span>1:1 전담 상담 신청</span>
+            <span>분양가·혜택 안내받기</span>
             <span>→</span>
           </a>
         </div>
@@ -1266,7 +1266,7 @@
       document.getElementById('typeA3Count').textContent = t.a3 > 0 ? `${t.a3}세대` : '-';
       document.getElementById('typeA4Count').textContent = t.a4 > 0 ? `${t.a4}세대` : '-';
       document.getElementById('typeTotalCount').textContent = `${t.total}세대`;
-      document.getElementById('requestTypeBtnText').textContent = `${t.id} 분양가·선착순 호실 상담 신청`;
+      document.getElementById('requestTypeBtnText').textContent = `${t.id} 분양가·호실 안내받기`;
       document.getElementById('typePriceTitle').textContent = `전용 ${t.id}㎡ 분양가 범위 안내`;
       document.getElementById('typeExpansionNote').textContent = t.expansion;
 
@@ -1298,7 +1298,7 @@
               전담 담당자 배정 후 전화 또는 카카오톡으로 편하게 안내해 드립니다.
             </div>
             <button type="button" id="inlineTypeRequestBtn" class="gold-btn text-navy-950 font-bold text-sm px-5 py-3 rounded-full shrink-0 inline-flex items-center justify-center gap-2">
-              <span>${t.id} 1:1 상담 신청</span>
+              <span>${t.id} 상세 안내받기</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1387,7 +1387,7 @@
       const titleEl = document.getElementById('successNoticeTitle');
       const bodyEl = document.getElementById('successNoticeBody');
       const tipEl = document.getElementById('successNoticeTip');
-      if (contactChannel === '카카오톡 상담') {
+      if (contactChannel === '카카오톡 안내') {
         if (titleEl) titleEl.textContent = '전담 담당자 카카오톡 안내 예정';
         if (bodyEl) bodyEl.innerHTML = '전담 담당자가 배정되어 입력하신 번호로 <strong class="text-gold-300">카카오톡</strong>으로 분양 혜택과 선착순 동·호수 현황을 안내해 드리겠습니다. <span class="text-slate-300">(카카오톡 연결이 어려운 경우 문자·전화로 안내될 수 있습니다.)</span>';
         if (tipEl) tipEl.textContent = '※ 카카오톡 메시지가 도착하면 업무 중에도 편하실 때 확인해 주세요!';
@@ -1402,7 +1402,7 @@
     function buildReplyTemplate(name, interestType, consultMode, contactChannel, callTime) {
       const typeLabel = interestType || '관심 평형';
       const isVisit = consultMode.includes('방문예약');
-      const isKakao = contactChannel === '카카오톡 상담';
+      const isKakao = contactChannel === '카카오톡 안내';
 
       if (isVisit) {
         return [
@@ -1444,12 +1444,12 @@
         ].join('\n');
       }
 
-      const timeNote = callTime && callTime !== '카카오톡 상담 희망' ? ` (희망시간: ${callTime})` : '';
+      const timeNote = callTime && callTime !== '카카오톡 안내 희망' ? ` (희망시간: ${callTime})` : '';
       return [
         `안녕하세요, ${name}님!`,
         '여수 소제 중흥S-클래스·우미린 전담 담당자입니다.',
         '',
-        `상담 신청 주셔서 연락드렸는데${timeNote}`,
+        `안내 요청 주셔서 연락드렸는데${timeNote}`,
         '업무 중이신 듯해 카카오톡으로 먼저 인사드립니다 :)',
         '',
         '통화가 편하신 시간대를 알려주시거나,',
@@ -1475,11 +1475,11 @@
         return;
       }
 
-      const contactChannel = (formData.get('contactChannel') || '전화 상담').toString();
+      const contactChannel = (formData.get('contactChannel') || '전화 안내').toString();
       const consultMode = (formData.get('consultMode') || '1:1 전담 상담').toString();
       const interestType = (formData.get('interestType') || '상담 후 결정').toString();
-      const callTime = contactChannel === '카카오톡 상담'
-        ? '카카오톡 상담 희망'
+      const callTime = contactChannel === '카카오톡 안내'
+        ? '카카오톡 안내 희망'
         : (formData.get('callTime') || '언제든 가능 (빠른 안내 희망)').toString();
       formData.set('callTime', callTime);
 
@@ -1527,7 +1527,7 @@
         } catch {}
       }
 
-      openSuccessModal(name, phone, getSummary(formData), (formData.get('contactChannel') || '전화 상담').toString());
+      openSuccessModal(name, phone, getSummary(formData), (formData.get('contactChannel') || '전화 안내').toString());
       formEl.reset();
     }
 
@@ -1591,8 +1591,8 @@
       });
 
       // Hero quick form B안 2단 선택 (신청 유형 + 선호 연락 방식)
-      let quickSelectedMode = '분양혜택·호실 상담';
-      let quickSelectedChannel = '전화 상담';
+      let quickSelectedMode = '분양혜택·호실 안내';
+      let quickSelectedChannel = '전화 안내';
       function syncQuickConsultState() {
         const modeInput = document.getElementById('quickConsultModeInput');
         const channelInput = document.getElementById('quickContactChannelInput');
@@ -1600,12 +1600,12 @@
         if (modeInput) modeInput.value = `${quickSelectedMode} / ${quickSelectedChannel}`;
         if (channelInput) channelInput.value = quickSelectedChannel;
         const quickCallWrap = document.getElementById('quickCallTimeWrap');
-        if (quickCallWrap) quickCallWrap.classList.toggle('hidden', quickSelectedChannel === '카카오톡 상담');
+        if (quickCallWrap) quickCallWrap.classList.toggle('hidden', quickSelectedChannel === '카카오톡 안내');
         if (ctaSpan) {
           if (quickSelectedMode === '모델하우스 방문예약') {
-            ctaSpan.textContent = quickSelectedChannel === '카카오톡 상담' ? '카카오톡으로 방문예약 접수' : '모델하우스 방문예약 접수';
+            ctaSpan.textContent = quickSelectedChannel === '카카오톡 안내' ? '카카오톡으로 방문예약 안내받기' : '방문예약 및 위치 안내받기';
           } else {
-            ctaSpan.textContent = quickSelectedChannel === '카카오톡 상담' ? '카카오톡 1:1 상담 신청하기' : '1:1 전담 상담 신청하기';
+            ctaSpan.textContent = quickSelectedChannel === '카카오톡 안내' ? '카카오톡으로 안내받기' : '분양혜택·호실 안내받기';
           }
         }
       }
@@ -1636,14 +1636,14 @@
 
       // Main reservation form B안 2단 선택 (신청 유형 + 선호 연락 방식)
       let mainSelectedMode = '모델하우스 사전 방문예약';
-      let mainSelectedChannel = '전화 상담';
+      let mainSelectedChannel = '전화 안내';
       function syncMainConsultState() {
         const modeInput = document.getElementById('consultModeInput');
         const channelInput = document.getElementById('contactChannelInput');
         if (modeInput) modeInput.value = `${mainSelectedMode} / ${mainSelectedChannel}`;
         if (channelInput) channelInput.value = mainSelectedChannel;
         const mainCallWrap = document.getElementById('mainCallTimeWrap');
-        if (mainCallWrap) mainCallWrap.classList.toggle('hidden', mainSelectedChannel === '카카오톡 상담');
+        if (mainCallWrap) mainCallWrap.classList.toggle('hidden', mainSelectedChannel === '카카오톡 안내');
       }
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
